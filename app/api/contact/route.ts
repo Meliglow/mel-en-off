@@ -1,55 +1,50 @@
 import { NextResponse } from "next/server";
 import { EMAIL_CONTACT_PRO } from "@/config";
+import { safeOrigin, rateLimit, limitedBody } from "@/lib/booking-security";
+import { controlerLiens, emailSuspect, envoiTropRapide, ligne, texte } from "@/lib/anti-spam";
 
 // Le formulaire professionnel de /collaborations.
 // Il envoie un email et n'ecrit JAMAIS dans Brevo Contacts : un hotel qui nous
 // ecrit ne doit pas atterrir dans la liste des lectrices.
+//
+// Protections, toutes cote serveur :
+// - origine : seul melnourdi.fr peut envoyer (pas de robot qui poste directement) ;
+// - limite de frequence par visiteur (IP reelle lue derriere Cloudflare) et globale ;
+// - champ piege + delai minimal de remplissage : les robots sont ignores en silence ;
+// - liens refuses, sauf un lien vers le site de l'etablissement (meme domaine que son email) ;
+// - longueurs bornees, caracteres de controle retires.
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-// Limite de frequence simple, en memoire : trois envois par quart d'heure et
-// par adresse IP. L'instance serveur peut redemarrer, c'est un garde-fou, pas
-// un verrou. Il tient les robots basiques a distance sans service tiers.
-const FENETRE_MS = 15 * 60 * 1000;
-const MAX_ENVOIS = 3;
-const historique = new Map<string, number[]>();
-
-interface Corps {
-  nom?: string;
-  etablissement?: string;
-  ville?: string;
-  type_de_lieu?: string;
-  email?: string;
-  recherche?: string;
-  periode?: string;
-  consentement?: boolean;
-  /** Champ piege : invisible pour un humain, rempli par les robots. */
-  site_web?: string;
-}
+const TYPES_DE_LIEU = ["Hôtel", "Spa", "Restaurant", "Office de tourisme", "Autre"];
 
 export async function POST(requete: Request) {
-  let corps: Corps;
-  try {
-    corps = await requete.json();
-  } catch {
-    return echec("Requête illisible.", 400);
-  }
-
-  // Piege a robots : on repond comme si tout allait bien, sans rien envoyer.
-  if (corps.site_web && corps.site_web.trim() !== "") {
-    return NextResponse.json({ ok: true });
-  }
-
-  const ip = requete.headers.get("x-forwarded-for")?.split(",")[0].trim() || "inconnue";
-  if (tropDEnvois(ip)) {
+  if (!safeOrigin(requete)) return echec("Origine refusée.", 403);
+  if (!rateLimit(requete, "contact-pro:", 6) || !rateLimit(requete, "contact-pro-global", 40, 60 * 60 * 1000)) {
     return echec("Vous avez déjà envoyé plusieurs messages. Réessayez dans un quart d'heure.", 429);
   }
 
-  const nom = (corps.nom || "").trim();
-  const email = (corps.email || "").trim().toLowerCase();
-  const etablissement = (corps.etablissement || "").trim();
+  let corps: any;
+  try {
+    corps = await limitedBody(requete);
+  } catch {
+    return echec("Requête illisible.", 400);
+  }
+  if (!corps || typeof corps !== "object") return echec("Requête illisible.", 400);
+
+  // Piege a robots et envoi trop rapide : on repond comme si tout allait bien, sans rien envoyer.
+  if (ligne(corps.site_web, 200) !== "" || envoiTropRapide(corps.duree_ms)) {
+    return NextResponse.json({ ok: true });
+  }
+
+  const nom = ligne(corps.nom, 80);
+  const email = ligne(corps.email, 254).toLowerCase();
+  const etablissement = ligne(corps.etablissement, 120);
+  const ville = ligne(corps.ville, 80);
+  const type = TYPES_DE_LIEU.includes(ligne(corps.type_de_lieu, 40)) ? ligne(corps.type_de_lieu, 40) : "";
+  const periode = ligne(corps.periode, 120);
+  const recherche = texte(corps.recherche, 2000);
 
   if (!nom || !etablissement) {
     return echec("Merci d'indiquer votre nom et celui de votre établissement.", 400);
@@ -60,6 +55,8 @@ export async function POST(requete: Request) {
   if (corps.consentement !== true) {
     return echec("Merci de cocher la case avant d'envoyer.", 400);
   }
+  const lienRefuse = controlerLiens([nom, etablissement, ville, periode, recherche], email);
+  if (lienRefuse) return echec(lienRefuse, 400);
 
   const cle = process.env.BREVO_API_KEY;
 
@@ -71,14 +68,17 @@ export async function POST(requete: Request) {
   const lignes = [
     `Nom : ${nom}`,
     `Établissement : ${etablissement}`,
-    `Ville : ${corps.ville?.trim() || "non précisée"}`,
-    `Type de lieu : ${corps.type_de_lieu?.trim() || "non précisé"}`,
+    `Ville : ${ville || "non précisée"}`,
+    `Type de lieu : ${type || "non précisé"}`,
     `Email : ${email}`,
-    `Période envisagée : ${corps.periode?.trim() || "non précisée"}`,
+    `Période envisagée : ${periode || "non précisée"}`,
     "",
     "Ce qu'ils cherchent :",
-    corps.recherche?.trim() || "(rien de précisé)",
+    recherche || "(rien de précisé)",
   ];
+  // Une adresse a extension typique des envois automatiques n'est pas bloquee
+  // (un vrai lieu peut en avoir une), mais l'objet le signale.
+  const prefixe = emailSuspect(email) ? "[À vérifier] " : "";
 
   try {
     const reponse = await fetch("https://api.brevo.com/v3/smtp/email", {
@@ -92,7 +92,7 @@ export async function POST(requete: Request) {
         sender: { name: "Site melnourdi.fr", email: "contact@melnourdi.fr" },
         to: [{ email: EMAIL_CONTACT_PRO }],
         replyTo: { name: nom, email },
-        subject: `Collaboration : ${etablissement}${corps.ville ? `, ${corps.ville.trim()}` : ""}`,
+        subject: `${prefixe}Collaboration : ${etablissement}${ville ? `, ${ville}` : ""}`,
         textContent: lignes.join("\n"),
       }),
     });
@@ -102,23 +102,9 @@ export async function POST(requete: Request) {
     return echec("Le message n'a pas pu partir. Réessayez dans un instant.", 502);
   }
 
-  enregistrer(ip);
   return NextResponse.json({ ok: true });
 }
 
-function tropDEnvois(ip: string): boolean {
-  const maintenant = Date.now();
-  const recents = (historique.get(ip) || []).filter((t) => maintenant - t < FENETRE_MS);
-  historique.set(ip, recents);
-  return recents.length >= MAX_ENVOIS;
-}
-
-function enregistrer(ip: string) {
-  const recents = historique.get(ip) || [];
-  recents.push(Date.now());
-  historique.set(ip, recents);
-}
-
 function echec(message: string, statut: number) {
-  return NextResponse.json({ ok: false, message }, { status: statut });
+  return NextResponse.json({ ok: false, message }, { status: statut, headers: { "Cache-Control": "no-store" } });
 }
