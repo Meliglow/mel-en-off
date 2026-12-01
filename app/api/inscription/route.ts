@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { LISTE_BREVO_NEWSLETTER } from "@/config";
+import { safeOrigin, rateLimit, limitedBody } from "@/lib/booking-security";
+import { ligne } from "@/lib/anti-spam";
 
 // Seule fonction serveur du site avec le contact professionnel.
 // Node, jamais edge : les fonctions edge sont exclues.
@@ -23,16 +25,25 @@ interface Corps {
 }
 
 export async function POST(requete: Request) {
+  // Seul le site peut inscrire quelqu'un, et pas en rafale (inscriptions forcees d'adresses tierces).
+  if (!safeOrigin(requete)) return echec("Origine refusée.", 403);
+  if (!rateLimit(requete, "inscription:", 8) || !rateLimit(requete, "inscription-global", 300, 60 * 60 * 1000)) {
+    return echec("Trop de tentatives. Réessaie dans quelques minutes.", 429);
+  }
+
   let corps: Corps;
   try {
-    corps = await requete.json();
+    corps = await limitedBody(requete);
   } catch {
     return echec("Requête illisible.", 400);
   }
+  if (!corps || typeof corps !== "object") return echec("Requête illisible.", 400);
 
-  const email = (corps.email || "").trim().toLowerCase();
-  const prenom = (corps.prenom || "").trim();
-  const source = (corps.source || "").trim() || "inconnue";
+  const email = ligne(corps.email, 254).toLowerCase();
+  // Un prenom ne contient ni lien ni adresse : on l'ignore s'il en a l'air (spam par prenom).
+  const prenomBrut = ligne(corps.prenom, 60);
+  const prenom = /[/@:]|\bwww\.|\.[a-z]{2,}\b/i.test(prenomBrut) ? "" : prenomBrut;
+  const source = ligne(corps.source, 80) || "inconnue";
 
   if (!EMAIL.test(email)) {
     return echec("Cette adresse email ne semble pas valide.", 400);

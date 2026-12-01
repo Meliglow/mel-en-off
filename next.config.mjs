@@ -1,6 +1,25 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Ne pas annoncer la technologie utilisee aux robots qui cherchent des failles connues.
+  poweredByHeader: false,
+
+  // En-tetes de securite de base sur toutes les pages (pas de CSP stricte : les
+  // pages generees chargent des scripts tiers, a traiter a part).
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          { key: "Strict-Transport-Security", value: "max-age=31536000" },
+        ],
+      },
+    ];
+  },
 
   // Aucune optimisation d'image a la volee : c'est le poste qui fait exploser
   // la facture sur ce genre de site. Les photos sont pre-compressees par

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 
 // Formulaire professionnel. Il envoie un email, il n'inscrit personne a la
 // lettre. Vouvoiement, comme toute la page /collaborations.
@@ -10,6 +10,11 @@ const TYPES_DE_LIEU = ["Hôtel", "Spa", "Restaurant", "Office de tourisme", "Aut
 export default function FormulaireContactPro() {
   const [etat, setEtat] = useState<"repos" | "envoi" | "envoye">("repos");
   const [erreur, setErreur] = useState("");
+  // Moment ou le formulaire s'affiche : un robot envoie en moins de trois secondes.
+  const affichage = useRef(0);
+  useEffect(() => {
+    affichage.current = Date.now();
+  }, []);
 
   async function envoyer(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -26,6 +31,7 @@ export default function FormulaireContactPro() {
       periode: String(donnees.periode || ""),
       consentement: donnees.consentement === "on",
       site_web: String(donnees.site_web || ""),
+      duree_ms: affichage.current ? Date.now() - affichage.current : 0,
     };
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(charge.email)) {
@@ -73,7 +79,7 @@ export default function FormulaireContactPro() {
   return (
     <form className="mt-6 flex flex-col gap-3" onSubmit={envoyer} noValidate>
       {/* Champ piege : invisible pour un humain, rempli par les robots. */}
-      <div aria-hidden className="hidden">
+      <div aria-hidden style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
         <label htmlFor="pro-site-web">Ne remplissez pas ce champ</label>
         <input id="pro-site-web" name="site_web" type="text" tabIndex={-1} autoComplete="off" />
       </div>
