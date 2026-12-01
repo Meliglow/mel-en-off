@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kit Avis Google — melnourdi.</title>
-<meta name="description" content="La méthode qui m’a fait doubler mes avis Google, installée dans ton business en 20 minutes. 67 €, une seule fois.">
+<meta name="description" content="La méthode qui m’a fait doubler mes avis Google, installée dans ton business en 20 minutes. Bientôt en lancement.">
 <meta name="theme-color" content="#F9F7F2">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -167,6 +167,13 @@ h2{font-size:22px;letter-spacing:-.02em;font-weight:800;margin:44px 0 16px}
 }
 @media(max-width:520px){.et .rond{width:52px;height:52px}.etapes:before,.etapes .rail{top:25px}.et b{font-size:12.5px}.et small{font-size:11px}.carte .vis{width:96px;height:96px}}
 @media(prefers-reduced-motion:reduce){.m,.q,.et .rond{transition:none}.m{opacity:1;transform:none}}
+
+/* Kit verrouillé « Bientôt en lancement » (01/12) */
+.h-vis.locked .phone{filter:blur(10px) saturate(.85);opacity:.85}
+.lock-badge{position:absolute;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none}
+.lock-badge span{display:inline-flex;align-items:center;gap:9px;padding:11px 18px 11px 14px;border-radius:999px;background:rgba(22,22,22,.9);color:#fff;font-weight:800;font-size:15px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+.lock-badge svg,.h-p.soon svg{width:18px;height:18px;fill:none;stroke:var(--lime);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.h-top:has(.soon){flex-direction:column;align-items:flex-start;gap:8px}.h-p.soon{order:-1;display:inline-flex;align-items:center;gap:8px;font-size:16px;color:var(--lime)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15l2.5 2.5L16 13"/></symbol>
@@ -184,7 +191,7 @@ h2{font-size:22px;letter-spacing:-.02em;font-weight:800;margin:44px 0 16px}
 <main class="page">
  <nav class="bar" aria-label="Navigation"><a href="/" aria-label="melnourdi, accueil">melnourdi<span>.</span></a><a class="bk" href="/#kits">Tous les kits</a></nav>
  <header class="hero">
-  <div class="h-vis"><div class="phone"><div class="gf" role="img" aria-label="Exemple : une fiche Google qui reçoit de plus en plus d'avis 5 étoiles">
+  <div class="h-vis locked"><div class="lock-badge"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Bientôt en lancement</span></div><div class="phone"><div class="gf" role="img" aria-label="Exemple : une fiche Google qui reçoit de plus en plus d'avis 5 étoiles">
   <div class="gf-q"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>studio lumière<span class="gf-ex">Exemple</span></div>
   <div class="gf-card"><span class="gf-new">+1 avis ★★★★★</span>
     <div class="gf-n">Studio Lumière</div><div class="gf-c">Institut de beauté · Lyon</div>
@@ -198,12 +205,12 @@ h2{font-size:22px;letter-spacing:-.02em;font-weight:800;margin:44px 0 16px}
   </div>
 </div></div></div>
   <div class="h-t">
-   <div class="h-top"><span class="h-k">Si tu n'as presque pas d'avis</span><span class="h-p">67&nbsp;€<small>paiement unique</small></span></div>
+   <div class="h-top"><span class="h-k">Si tu n'as presque pas d'avis</span><span class="h-p soon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Bientôt en lancement</span></div>
    <h1>Kit avis Google</h1>
    <p class="h-lead">La méthode qui m'a fait doubler mes avis Google, installée dans ton business.</p>
    <ul class="h-ul"><li>Ma méthode pour augmenter tes avis</li><li>L'envoi automatique, réglé selon ton outil</li><li>Ton QR code à imprimer, si tu reçois tes clients</li><li>Installé en 20 minutes, 0&nbsp;€ par mois</li><li>Conforme aux règles Google</li></ul>
    <div class="h-res"><b>Le résultat</b>Plus d'avis 5 étoiles, sans y penser.</div>
-   <form class="pf" novalidate><p>Le kit sort très bientôt. Laisse ton email, tu es prévenu en premier.</p>
+   <form class="pf" novalidate><p>Les portes ne sont pas encore ouvertes. Laisse ton email : tu es prévenu le jour de l’ouverture.</p>
     <div class="row"><input type="email" name="email" placeholder="Ton email" autocomplete="email" required aria-label="Ton email"><button class="btn" type="submit">Préviens-moi</button></div>
     <label><input type="checkbox" name="ok" required><span>J’accepte de recevoir les emails de Mel. Désinscription en un clic à tout moment. <a href="/confidentialite">Confidentialité</a></span></label>
     <div class="msg" role="status"></div>
@@ -250,7 +257,7 @@ h2{font-size:22px;letter-spacing:-.02em;font-weight:800;margin:44px 0 16px}
  </div>
 
  <div class="fin m" id="prevenir">
-  <div><h2>Kit Avis Google</h2><p>67 €, une seule fois. Le kit sort très bientôt. Laisse ton email, tu es prévenu en premier.</p></div>
+  <div><h2>Kit Avis Google</h2><p>Bientôt en lancement. Laisse ton email : tu es prévenu le jour de l’ouverture.</p></div>
   <form class="pf" novalidate>
    <div class="row"><input type="email" name="email" placeholder="Ton email" autocomplete="email" required aria-label="Ton email"><button class="btn" type="submit">Préviens-moi</button></div>
    <label><input type="checkbox" name="ok" required><span>J’accepte de recevoir les emails de Mel. Désinscription en un clic à tout moment. <a href="/confidentialite">Confidentialité</a></span></label>
