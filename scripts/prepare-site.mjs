@@ -44,7 +44,7 @@ home = home.replace(/<form class="waitlist-form"[\s\S]*?<\/form>/, `<div class="
 home = home.replace('En attendant, suis la préparation de ma première formation et reçois les nouvelles de son lancement.', 'Le guide gratuit est en préparation. Retrouve bientôt les étapes pour présenter et vendre ton offre.');
 home = home.replace('href="#liste-attente">Être au courant', 'href="/liens">Découvrir mes liens');
 home = home.replace('Inscris-toi pour découvrir l’avancement de la formation et être prévenu de l’ouverture des inscriptions.', 'La première formation est en préparation. Tu pourras bientôt t’inscrire pour suivre son avancement et recevoir les nouvelles de son lancement.');
-home = replaceRequired(home, /<form class="contact-form"[\s\S]*?<\/form>/, `<p>Écris-moi en précisant ton activité, ce que tu aimerais créer et les difficultés que tu rencontres.</p><a class="button button-dark" href="mailto:contact@melnourdi.fr?subject=Mon%20projet%20sur%20mesure">M’écrire par email</a>`, 'contact email');
+home = home.replace(/<form class="contact-form"[\s\S]*?<\/form>/, `<p>Écris-moi en précisant ton activité, ce que tu aimerais créer et les difficultés que tu rencontres.</p><a class="button button-dark" href="mailto:contact@melnourdi.fr?subject=Mon%20projet%20sur%20mesure">M’écrire par email</a>`);
 home = home.replace('Quelques lignes pour comprendre ton activité et ce dont tu as besoin.', 'Parlons de ton activité et de ce dont tu as besoin.');
 home = home.replace('L’espace élève n’est pas encore connecté dans cet aperçu. Aucun compte n’est créé.', 'L’espace élève ouvrira avec les formations. Aucun compte ne peut être créé pour le moment.');
 home = home.replace('<button data-dialog="legal">Mentions légales</button>', '<a href="/mentions-legales">Mentions légales</a>');
@@ -65,11 +65,24 @@ guide = guide.replace('</head>', '  <meta name="robots" content="noindex">\n</he
 const logiciel = common(await readFile(path.join(source, 'logiciel.html'), 'utf8'), '/logiciel-reservation');
 // Page du kit Avis Google (26 novembre 2026), bouton « Préviens-moi » en attendant le paiement.
 const kitAvis = common(await readFile(path.join(source, 'kit-avis-google.html'), 'utf8'), '/kit-avis-google');
-for (const [name, html] of [['index.html', home], ['liens.html', links], ['guide.html', guide], ['logiciel.html', logiciel], ['kit-avis-google.html', kitAvis]]) {
+// Pages légales et Kit Express (11 décembre 2026). Les infos légales viennent de config/legal.json :
+// un champ vide s'affiche « à compléter » surligné, pour ne rien publier d'inventé.
+const legal = JSON.parse(await readFile(path.join(root, 'config/legal.json'), 'utf8'));
+const fillLegal = (html) => html.replace(/\{\{([A-Z_]+)\}\}/g, (m, key) => {
+  const value = String(legal[key] ?? '').trim();
+  return value ? value.replaceAll('&', '&amp;').replaceAll('<', '&lt;') : '<span class="todo">à compléter</span>';
+});
+const simplePages = [];
+for (const [name, route] of [['mentions-legales.html', '/mentions-legales'], ['confidentialite.html', '/confidentialite'], ['cgv.html', '/cgv'], ['kit-express.html', '/kit-express']]) {
+  let html = fillLegal(common(await readFile(path.join(source, name), 'utf8'), route));
+  if (name === 'kit-express.html') html = html.replace('</head>', '  <meta name="robots" content="noindex">\n</head>');
+  simplePages.push([name, html]);
+}
+for (const [name, html] of [['index.html', home], ['liens.html', links], ['guide.html', guide], ['logiciel.html', logiciel], ['kit-avis-google.html', kitAvis], ...simplePages]) {
   if (/Aperçu|démonstration|non publiée|formulaire de démonstration/i.test(html)) throw new Error(`Preview-only copy leaked into ${name}`);
   await writeFile(path.join(output, name), html);
 }
-for (const name of ['styles.css', 'liens.css', 'lead.css', 'lead.js', 'signature.css', 'signature.js', 'mn-base.css', 'mn-lv.js', 'mn-offre.js', 'mn-stats.js']) await copyFile(path.join(source, name), path.join(output, name));
+for (const name of ['styles.css', 'liens.css', 'lead.css', 'lead.js', 'signature.css', 'signature.js', 'mn-base.css', 'mn-page.css', 'mn-lv.js', 'mn-offre.js', 'mn-stats.js']) await copyFile(path.join(source, name), path.join(output, name));
 await writeFile(path.join(output, 'release.css'), 'button:disabled,input:disabled{cursor:not-allowed;opacity:.6}.footer-bottom a{display:inline-flex;align-items:center;min-height:44px}.links-footer .privacy-link{font-size:10px;font-weight:400;letter-spacing:normal;color:var(--muted)}');
 for (const name of ['index.html','liens.html']) {
   const html = await readFile(path.join(output, name), 'utf8');
@@ -86,9 +99,9 @@ for (const asset of await readdir(path.join(source, 'assets'))) {
   await copyFile(path.join(source, 'assets', asset), path.join(output, 'assets', asset));
 }
 // Refresh cached CSS/JS when a deployment changes their contents.
-for (const name of ['index.html', 'liens.html', 'guide.html', 'logiciel.html', 'kit-avis-google.html']) {
+for (const name of ['index.html', 'liens.html', 'guide.html', 'logiciel.html', 'kit-avis-google.html', 'mentions-legales.html', 'confidentialite.html', 'cgv.html', 'kit-express.html']) {
   let html = await readFile(path.join(output, name), 'utf8');
-  for (const asset of ['styles.css', 'liens.css', 'release.css', 'app.js', 'liens.js', 'lead.css', 'lead.js', 'signature.css', 'signature.js', 'mn-base.css', 'mn-lv.js', 'mn-offre.js', 'mn-stats.js']) {
+  for (const asset of ['styles.css', 'liens.css', 'release.css', 'app.js', 'liens.js', 'lead.css', 'lead.js', 'signature.css', 'signature.js', 'mn-base.css', 'mn-page.css', 'mn-lv.js', 'mn-offre.js', 'mn-stats.js']) {
     const version = createHash('sha256').update(await readFile(path.join(output, asset))).digest('hex').slice(0, 12);
     html = html.replaceAll(`/melnourdi/${asset}"`, `/melnourdi/${asset}?v=${version}"`);
   }

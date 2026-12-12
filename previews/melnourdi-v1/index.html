@@ -416,6 +416,17 @@ dialog#info-dialog::backdrop{background:rgba(22,22,22,.55);backdrop-filter:blur(
 #info-dialog .button{display:inline-flex;justify-content:center;align-items:center;font:800 1rem var(--sans);border-radius:999px;padding:1em 1.5em;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
 #info-dialog .button-dark{background:var(--ink);color:var(--lime)}
 .icon-library{position:absolute;width:0;height:0;overflow:hidden}
+
+/* Kit Express gratuit (11/12) */
+.kx-band{display:grid;gap:8px;margin:34px 16px 0;padding:22px 20px;border-radius:26px;background:var(--ink);color:var(--cream);text-decoration:none;box-shadow:var(--sh)}
+.kx-tag{justify-self:start;background:var(--lime);color:var(--ink);font-weight:800;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 12px}
+.kx-t{font-weight:800;font-size:clamp(1.35rem,4.6vw,1.9rem);line-height:1.12;letter-spacing:-.03em}
+.kx-t em{font-style:normal;color:var(--lime)}
+.kx-d{color:#D9D4C9;font-size:.98rem}
+.kx-b{justify-self:start;margin-top:6px}
+@media (min-width:920px){.kx-band{max-width:1080px;margin:44px auto 0;grid-template-columns:1fr auto;align-items:center;column-gap:28px;padding:28px 34px}.kx-tag,.kx-t,.kx-d{grid-column:1}.kx-b{grid-column:2;grid-row:1/4;align-self:center;margin:0}}
+.end2 .h-link{display:block;margin-top:16px}
+.f-links a{display:inline-flex;align-items:center;min-height:44px}
 </style>
 <style>
 /* Scène « fiche Google qui se remplit d'avis » (kit Avis) */
@@ -537,7 +548,7 @@ dialog.kwin.on .kw-t>*:nth-child(2){transition-delay:.05s}dialog.kwin.on .kw-t>*
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="ia-top" id="top">
   <a class="ia-brand" href="/">melnourdi<span>.</span></a>
-  <nav class="ia-nav" aria-label="Menu"><a href="#kits">Les kits</a><a href="#comment">Comment ça marche</a><a href="#questions">Questions</a></nav>
+  <nav class="ia-nav" aria-label="Menu"><a href="#kits">Les kits</a><a href="#comment">Comment ça marche</a><a href="#questions">Questions</a><a href="/kit-express">Kit gratuit</a></nav>
   <a class="pill-btn lime sm shine" href="#kits">Voir les kits</a>
 </header>
 
@@ -545,28 +556,28 @@ dialog.kwin.on .kw-t>*:nth-child(2){transition-delay:.05s}dialog.kwin.on .kw-t>*
 
   <section class="hero2" aria-labelledby="titre">
     <div>
-      <p class="h-tag fade-up"><i></i>Pour tous les indépendants</p>
+      <p class="h-tag fade-up"><i></i>Pour les indépendants débordés</p>
       <h1 class="h1x" id="titre" aria-label="Gagne du temps et de l’argent grâce à ma méthode IA, même si t’es nul en tech.">
         <span class="ln" aria-hidden="true"><span>Gagne du temps</span></span>
         <span class="ln" aria-hidden="true"><span>et de l’argent</span></span>
         <span class="ln" aria-hidden="true"><span>grâce à ma méthode IA,</span></span>
         <span class="ln sm" aria-hidden="true"><span><span class="mk">même si t’es nul en tech</span>.</span></span>
       </h1>
-      <p class="h-sub fade-up" style="animation-delay:.45s">Je crée des <b>kits</b> que tu ajoutes à Claude, l’IA gratuite. Chaque kit fait une tâche à ta place&nbsp;: tes devis, tes relances, tes avis Google, tes rappels de rendez-vous, ton admin.</p>
-      <ul class="h-ticks fade-up" style="animation-delay:.6s"><li>Zéro technique</li><li>Avec Claude gratuit</li><li>Installé en 10 minutes</li><li>Paiement unique</li></ul>
+      <p class="h-sub fade-up" style="animation-delay:.45s">Des <b>kits prêts à brancher</b> qui préparent tes devis, relancent tes clients et demandent tes avis Google à ta place. Zéro paperasse en plus, zéro galère tech.</p>
+      <ul class="h-ticks fade-up" style="animation-delay:.6s"><li>Zéro technique</li><li>Installé en 20 minutes</li><li>Paiement unique</li></ul>
       <div class="h-cta fade-up" style="animation-delay:.75s">
         <a class="pill-btn lime shine" href="#kits" data-magnet>Voir les kits <span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
-        <a class="h-link" href="#comment">Comment ça marche&nbsp;?</a>
+        <a class="h-link" href="/kit-express">Essayer le kit gratuit</a>
       </div>
     </div>
 
     <div class="dev fade-up" aria-hidden="true">
-      <span class="float-chip fc1"><b>IA</b>Claude gratuit</span>
-      <span class="float-chip fc2"><b>10′</b>Installé</span>
+      <span class="float-chip fc1"><b>0</b>paperasse</span>
+      <span class="float-chip fc2"><b>20′</b>Installé</span>
       <div class="dev-s">
         <div class="day">
           <span class="hd2">Aujourd’hui</span><h4>Ce que ton IA a fait pour toi</h4>
-          <div class="dl dl1"><b>✓</b><span>Devis envoyé à Julie<small>Kit devis pro</small></span></div>
+          <div class="dl dl1"><b>✓</b><span>Devis envoyé à M. Martin<small>Kit devis pro</small></span></div>
           <div class="dl dl2"><b>✓</b><span>Facture relancée, avec tes mots<small>Kit fini les impayés</small></span></div>
           <div class="dl dl3"><b>✓</b><span>Rappel pour le RDV de demain<small>Kit fini les lapins</small></span></div>
           <div class="dl dl4"><b>✓</b><span>Mail cadeau envoyé après le RDV<small>Kit avis Google</small></span></div>
@@ -587,25 +598,32 @@ dialog.kwin.on .kw-t>*:nth-child(2){transition-delay:.05s}dialog.kwin.on .kw-t>*
   </div>
   <p class="mq-lbl">Des tâches qui disparaissent de ta semaine.</p>
 
+  <a class="kx-band rv" href="/kit-express">
+    <span class="kx-tag">Kit gratuit</span>
+    <span class="kx-t">3 tâches admin réglées en <em>15 minutes</em> avec l’IA</span>
+    <span class="kx-d">3 blocs à copier-coller, à tester aujourd’hui sur tes vrais clients.</span>
+    <span class="pill-btn lime sm kx-b">Je veux le Kit Express <span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></span>
+  </a>
+
   <section class="ia-sec" id="kits" aria-labelledby="kits-titre">
     <div class="kits-head rv">
       <span class="eyebrow2">Les kits</span>
       <h2 id="kits-titre">Ton IA fait le travail. <em>Toi, tu encaisses.</em></h2>
-      <p class="ia-lead">Un kit = une tâche qui disparaît de ta semaine. Tous marchent avec Claude gratuit. Ils arrivent bientôt en lancement&nbsp;: laisse ton email sur celui qui te soulagerait le plus.</p>
+      <p class="ia-lead">Un kit = une tâche qui disparaît de ta semaine. Ils arrivent bientôt en lancement&nbsp;: laisse ton email sur celui qui te soulagerait le plus, tu seras prévenu à l’ouverture.</p>
     </div>
     <div class="kit-rail rv-st" id="rail">
       <article id="kit-avis" class="kcard locked">
         <div class="thumb"><div class="lock-badge"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Bientôt en lancement</span></div><div class="stage2"><div class="gf" role="img" aria-label="Exemple : une fiche Google qui reçoit de plus en plus d'avis 5 étoiles">
-  <div class="gf-q"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>studio lumière<span class="gf-ex">Exemple</span></div>
+  <div class="gf-q"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>duval rénovation<span class="gf-ex">Exemple</span></div>
   <div class="gf-card"><span class="gf-new">+1 avis ★★★★★</span>
-    <div class="gf-n">Studio Lumière</div><div class="gf-c">Institut de beauté · Lyon</div>
+    <div class="gf-n">Duval Rénovation</div><div class="gf-c">Menuiserie et rénovation · Lyon</div>
     <div class="gf-r">4,9 <span class="gf-st"><i></i><i></i><i></i><i></i><i></i></span><span class="gf-cnt"></span></div>
     <div class="gf-bars"><div>5<span><b class="gf-b5"></b></span></div><div>4<span><b style="width:9%"></b></span></div><div>3<span><b style="width:3%"></b></span></div></div>
   </div>
   <div class="gf-list">
-    <div class="gf-av gf-v3"><header><em>N</em><div><b>Nadia</b><small>à l'instant</small></div></header><span class="gf-st"><i></i><i></i><i></i><i></i><i></i></span><p>Super accueil, résultat parfait. Je reviens !</p></div>
-    <div class="gf-av gf-v2"><header><em>T</em><div><b>Thomas</b><small>il y a 2 jours</small></div></header><span class="gf-st"><i></i><i></i><i></i><i></i><i></i></span><p>Pro, à l'écoute et ponctuelle.</p></div>
-    <div class="gf-av gf-v1"><header><em>C</em><div><b>Camille</b><small>il y a 5 jours</small></div></header><span class="gf-st"><i></i><i></i><i></i><i></i><i></i></span><p>Je recommande les yeux fermés.</p></div>
+    <div class="gf-av gf-v3"><header><em>N</em><div><b>Nadia</b><small>à l'instant</small></div></header><span class="gf-st"><i></i><i></i><i></i><i></i><i></i></span><p>Chantier propre, délais tenus. Je recommande !</p></div>
+    <div class="gf-av gf-v2"><header><em>T</em><div><b>Thomas</b><small>il y a 2 jours</small></div></header><span class="gf-st"><i></i><i></i><i></i><i></i><i></i></span><p>Pro, à l'écoute et ponctuel.</p></div>
+    <div class="gf-av gf-v1"><header><em>C</em><div><b>Camille</b><small>il y a 5 jours</small></div></header><span class="gf-st"><i></i><i></i><i></i><i></i><i></i></span><p>Travail soigné, devis respecté.</p></div>
   </div>
 </div></div></div>
         <div class="kbody"><span class="kk">Si tu n’as presque pas d’avis</span><h3>Kit avis Google</h3><p class="klead">Obtiens plus d'avis Google sans effort.</p><p class="kdesc">Installé en 20 minutes.</p>
@@ -614,12 +632,12 @@ dialog.kwin.on .kw-t>*:nth-child(2){transition-delay:.05s}dialog.kwin.on .kw-t>*
       <article id="kit-devis" class="kcard locked">
         <div class="thumb"><div class="lock-badge"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Bientôt en lancement</span></div><div class="stage2" aria-label="Le kit transforme la demande du client en devis, envoyé puis signé" role="img">
           <div class="L d1"><div class="hd">Ton IA</div>
-            <div class="b me">Devis pour Julie : logo + charte + kit réseaux, ouverture le 15/01</div>
+            <div class="b me">Devis pour M. Martin : clim réversible pour sa boutique, posée avant le 15/01</div>
             <div class="b ai">C'est parti ✨ Je calcule et je vérifie les mentions.</div></div>
-          <div class="L d2"><div class="paper"><img src="assets/kit-devis-apercu.jpg" alt="" loading="lazy"></div><div class="tot">Net à payer <b>1 660,00 €</b></div></div>
+          <div class="L d2"><div class="paper"><img src="assets/kit-devis-apercu-clim.jpg" alt="" loading="lazy"></div><div class="tot">Net à payer <b>3 450,00 €</b></div></div>
           <div class="L d3"><div class="chip c1">Envoyé ✓</div><div class="chip c2">Relance J+3 prête</div><div class="chip c3">Signé · Bon pour accord ✓</div></div>
         </div></div>
-        <div class="kbody"><span class="kk">Si tes devis te prennent des heures</span><h3>Kit devis pro</h3><p class="klead">Des devis pros qui font signer, en 5 minutes.</p><p class="kdesc">Signature électronique incluse. Installé en 10 minutes.</p>
+        <div class="kbody"><span class="kk">Si tes devis te prennent des heures</span><h3>Kit devis pro</h3><p class="klead">Des devis pros qui font signer, en 5 minutes.</p><p class="kdesc">Signature électronique incluse. Installé en 20 minutes.</p>
           <div class="krow"><span class="kprice soon"><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Bientôt</b><span>en lancement</span></span><button class="pill-btn ink sm kopen" type="button">Préviens-moi</button></div></div>
       </article>
       <article id="kit-impayes" class="kcard locked">
@@ -631,19 +649,19 @@ dialog.kwin.on .kw-t>*:nth-child(2){transition-delay:.05s}dialog.kwin.on .kw-t>*
           <div class="bub ai g3">J+7 : 2e relance prête. Elle part demain matin.</div>
           <div class="big g4">+ 450 € encaissés</div>
         </div></div></div>
-        <div class="kbody"><span class="kk">Si tu n’oses pas relancer</span><h3>Kit fini les impayés</h3><p class="klead">Tu te fais payer sans courir après tes clients.</p><p class="kdesc">Relances automatiques dans ton style. Installé en 10 minutes.</p>
+        <div class="kbody"><span class="kk">Si tu n’oses pas relancer</span><h3>Kit fini les impayés</h3><p class="klead">Tu te fais payer sans courir après tes clients.</p><p class="kdesc">Relances automatiques dans ton style. Installé en 20 minutes.</p>
           <div class="krow"><span class="kprice soon"><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Bientôt</b><span>en lancement</span></span><button class="pill-btn ink sm kopen" type="button">Préviens-moi</button></div></div>
       </article>
       <article id="kit-lapins" class="kcard locked">
         <div class="thumb"><div class="lock-badge"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Bientôt en lancement</span></div><div class="stage2" aria-label="Le rappel part la veille, le client confirme, zéro lapin" role="img"><div class="gs">
           <div class="t">Demain 14 h</div><div class="st2">Rappel envoyé par ton IA</div>
-          <div class="bub ai g1">Coucou Léa ! Je t'attends demain à 14 h 😊 Tu me confirmes ta venue ?</div>
-          <div class="bub me g2">Oui, à demain ! 👍</div>
-          <div class="row g3"><span>Léa · 14 h<small>Pose gel</small></span><span class="pl y">Confirmé ✓</span></div>
+          <div class="bub ai g1">Bonjour M. Bernard, je passe demain à 14 h pour l'entretien de votre chaudière. Vous me confirmez ?</div>
+          <div class="bub me g2">Oui, c'est noté, à demain !</div>
+          <div class="row g3"><span>M. Bernard · 14 h<small>Entretien chaudière</small></span><span class="pl y">Confirmé ✓</span></div>
           <div class="lab g4">Ce mois-ci</div>
           <div class="big g5">0 lapin</div>
         </div></div></div>
-        <div class="kbody"><span class="kk">Si tes clients oublient leur RDV</span><h3>Kit fini les lapins</h3><p class="klead">Moins de rendez-vous manqués, sans te fâcher avec tes clients.</p><p class="kdesc">Ta règle d'annulation et tes rappels, dans ton style. Installé en 10 minutes.</p>
+        <div class="kbody"><span class="kk">Si tes clients oublient leur RDV</span><h3>Kit fini les lapins</h3><p class="klead">Moins de rendez-vous manqués, sans te fâcher avec tes clients.</p><p class="kdesc">Ta règle d'annulation et tes rappels, dans ton style. Installé en 20 minutes.</p>
           <div class="krow"><span class="kprice soon"><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Bientôt</b><span>en lancement</span></span><button class="pill-btn ink sm kopen" type="button">Préviens-moi</button></div></div>
       </article>
       <article id="kit-hub" class="kcard hub locked">
@@ -687,12 +705,12 @@ dialog.kwin.on .kw-t>*:nth-child(2){transition-delay:.05s}dialog.kwin.on .kw-t>*
   <section class="ia-sec how" id="comment" aria-labelledby="how-titre">
     <div class="rv">
       <span class="eyebrow2">Comment ça marche</span>
-      <h2 id="how-titre">3 étapes. <em>10 minutes.</em> Zéro technique.</h2>
+      <h2 id="how-titre">3 étapes. <em>20 minutes.</em> Zéro technique.</h2>
       <p class="ia-lead">Tu n’apprends rien de compliqué&nbsp;: tu réponds à quelques questions, l’IA fait le reste.</p>
     </div>
     <ol class="steps" id="steps">
       <li class="rv"><b>1</b><h3>Choisis ton kit</h3><p>Celui de la tâche qui te prend le plus de temps.</p></li>
-      <li class="rv"><b>2</b><h3>Ajoute-le à Claude</h3><p>Un fichier à importer en 1 minute. Le compte gratuit suffit.</p></li>
+      <li class="rv"><b>2</b><h3>Ajoute-le à Claude</h3><p>Claude, c’est l’IA dans laquelle tu ajoutes ton kit&nbsp;: un fichier à importer en 1 minute. Le compte gratuit suffit.</p></li>
       <li class="rv"><b>3</b><h3>Réponds à ses questions</h3><p>Il apprend ton activité et ton style. Ensuite, il fait la tâche à ta place.</p></li>
     </ol>
   </section>
@@ -701,15 +719,16 @@ dialog.kwin.on .kw-t>*:nth-child(2){transition-delay:.05s}dialog.kwin.on .kw-t>*
 
   <section class="ia-sec stance rv" aria-label="Ma façon de faire">
     <span class="eyebrow2">Ma façon de faire</span>
-    <p class="stance-txt">Je ne te vends pas un cours de 10&nbsp;heures sur l’IA. <b>Je te donne des kits qui font le travail.</b> Tu les installes en 10 minutes, et tu retournes à ton métier.</p>
+    <p class="stance-txt">Je ne te vends pas un cours de 10&nbsp;heures sur l’IA. <b>Je te donne des kits qui font le travail.</b> Tu les installes en 20 minutes, et tu retournes à ton métier.</p>
   </section>
 
   <section class="ia-sec faqw" id="questions" aria-labelledby="faq-titre">
     <div class="rv"><span class="eyebrow2">Questions</span><h2 id="faq-titre">Tes questions</h2></div>
     <div class="faq2 rv">
-      <div class="t-acc" data-open="false"><h3><button class="t-acc-head" type="button" aria-expanded="false"><span>Il faut payer Claude&nbsp;?</span><span class="t-acc-chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button></h3><div class="t-acc-panel"><div class="t-acc-panel-inner"><p>Non. Les kits marchent avec le compte gratuit de Claude.</p></div></div></div>
+      <div class="t-acc" data-open="false"><h3><button class="t-acc-head" type="button" aria-expanded="false"><span>Il faut payer Claude&nbsp;?</span><span class="t-acc-chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button></h3><div class="t-acc-panel"><div class="t-acc-panel-inner"><p>Non. Le compte gratuit de Claude suffit pour installer ton kit et l’utiliser au quotidien. Il a une limite de messages qui se recharge régulièrement&nbsp;: si tu la touches, tu attends un peu, ou tu passes à l’offre payante si tu veux.</p></div></div></div>
       <div class="t-acc" data-open="false"><h3><button class="t-acc-head" type="button" aria-expanded="false"><span>Il faut savoir coder&nbsp;?</span><span class="t-acc-chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button></h3><div class="t-acc-panel"><div class="t-acc-panel-inner"><p>Non. Tu importes un fichier dans Claude en 1 minute, puis il te pose ses questions. Tu réponds comme à une collègue.</p></div></div></div>
-      <div class="t-acc" data-open="false"><h3><button class="t-acc-head" type="button" aria-expanded="false"><span>C’est pour qui&nbsp;?</span><span class="t-acc-chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button></h3><div class="t-acc-panel"><div class="t-acc-panel-inner"><p>Pour tous les indépendants&nbsp;: coaching, conseil, création, photo, artisanat, commerce, beauté… Chaque kit s’adapte à ton activité grâce à ses questions.</p></div></div></div>
+      <div class="t-acc" data-open="false"><h3><button class="t-acc-head" type="button" aria-expanded="false"><span>C’est pour qui&nbsp;?</span><span class="t-acc-chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button></h3><div class="t-acc-panel"><div class="t-acc-panel-inner"><p>Pour les indépendants et les petites entreprises qui gèrent seuls leurs clients et leur admin&nbsp;: artisans, pros du bâtiment, dépannage, services à domicile, commerçants, consultants… Chaque kit s’adapte à ton métier grâce à ses questions.</p></div></div></div>
+      <div class="t-acc" data-open="false"><h3><button class="t-acc-head" type="button" aria-expanded="false"><span>Je n’ai jamais utilisé l’IA. Ça va aller&nbsp;?</span><span class="t-acc-chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button></h3><div class="t-acc-panel"><div class="t-acc-panel-inner"><p>Oui. Tu n’as rien à apprendre&nbsp;: le kit te pose ses questions une par une, et tu réponds avec tes mots ou en cliquant. Pour essayer sans rien payer, prends le <a href="/kit-express">Kit Express gratuit</a>.</p></div></div></div>
       <div class="t-acc" data-open="false"><h3><button class="t-acc-head" type="button" aria-expanded="false"><span>Je paie comment les kits&nbsp;?</span><span class="t-acc-chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button></h3><div class="t-acc-panel"><div class="t-acc-panel-inner"><p>En une fois, sans abonnement. Le kit est à toi.</p></div></div></div>
     </div>
   </section>
@@ -718,16 +737,16 @@ dialog.kwin.on .kw-t>*:nth-child(2){transition-delay:.05s}dialog.kwin.on .kw-t>*
     <span class="eyebrow2">À toi de jouer</span>
     <h2>Une tâche en moins dès <em>aujourd’hui</em>.</h2>
     <a class="pill-btn lime shine" href="#kits" data-magnet>Voir les kits <span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="h-link" href="/kit-express">Ou commence par le Kit Express gratuit</a>
   </section>
 
-  <a class="rdv-line rv" href="/logiciel-reservation"><span><b>Tu prends des rendez-vous&nbsp;?</b><small>Mon logiciel de réservation, à 0&nbsp;% de commission</small></span><span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
 </main>
 
 <footer>
   <div class="wrap">
     <a class="logo" href="/">melnourdi<span>.</span></a>
     <span class="f-tag2">Gagner du temps. Trouver des clients.</span>
-    <div class="f-links"><button data-dialog="contact">Me contacter</button><button data-dialog="account">Mon espace</button><button data-dialog="legal">Mentions légales</button><button data-dialog="terms">CGV</button><button data-dialog="privacy">Confidentialité</button></div>
+    <div class="f-links"><a href="mailto:contact@melnourdi.fr">contact@melnourdi.fr</a><a href="/kit-express">Kit Express gratuit</a><a href="/mentions-legales">Mentions légales</a><a href="/cgv">CGV</a><a href="/confidentialite">Confidentialité</a></div>
     <span>© 2026 Mel Nourdi</span>
   </div>
 </footer>
@@ -736,9 +755,6 @@ dialog.kwin.on .kw-t>*:nth-child(2){transition-delay:.05s}dialog.kwin.on .kw-t>*
     <button class="dialog-close" aria-label="Fermer la fenêtre"><svg><use href="#close"/></svg></button>
     <div id="dialog-content"></div>
   </dialog>
-  <template id="course-template"><span class="tag tag-light">Formation en préparation</span><h2 id="dialog-title">Ton propre outil de réservation.</h2><p>Le projet&nbsp;: apprendre à créer un parcours de réservation à ton image.</p><ul class="dialog-list"><li>Des clients qui réservent directement chez toi.</li><li>Une gestion adaptée à ton activité.</li><li>Les étapes de création et de configuration de ton outil.</li></ul><p>Le programme, le format, les prérequis, le prix et les outils nécessaires restent à préciser. Les ventes ne sont pas ouvertes.</p><a href="#gratuit" class="button button-dark" data-close-dialog>Être prévenu du lancement<svg class="end-icon"><use href="#arrow"/></svg></a></template>
-  <template id="account-template"><span class="text-tag">Ton futur espace élève</span><h2 id="dialog-title">Tes formations,<br>au même endroit.</h2><p>Une fois les formations disponibles, ce bouton ouvrira ton espace pour retrouver tes cours et tes ressources.</p><p class="dialog-notice">L’espace élève n’est pas encore connecté dans cet aperçu. Aucun compte n’est créé.</p><a class="button button-dark" href="#formations" data-close-dialog>Voir la formation à venir<svg class="end-icon"><use href="#arrow"/></svg></a></template>
-  <template id="contact-template"><span class="text-tag">Création sur mesure</span><h2 id="dialog-title">Raconte-moi ton projet.</h2><p>Quelques lignes pour comprendre ton activité et ce dont tu as besoin.</p><form class="contact-form" data-demo-form="contact"><label for="contact-name">Ton prénom</label><input id="contact-name" name="firstName" autocomplete="given-name" required maxlength="80"><label for="contact-email">Ton email</label><input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254"><label for="contact-project">Qu’aimerais-tu créer ou simplifier&nbsp;?</label><textarea id="contact-project" name="project" rows="4" required maxlength="3000"></textarea><p class="demo-note">Aperçu uniquement&nbsp;: ta demande ne sera pas envoyée.</p><button class="button button-dark" type="submit">Envoyer ma demande<svg class="end-icon"><use href="#arrow"/></svg></button><div class="form-feedback" role="status" tabindex="-1" hidden></div></form></template>
 
 
 <script>
@@ -820,7 +836,7 @@ function fill(card){
 <p class="kw-lead">${esc(k.l||'')}</p>
 <ul class="kw-ul">${(k.u||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
 <div class="kw-res"><b>Le résultat</b>${esc(k.r||'')}</div>
-<form class="kw-f" novalidate><p>Les portes ne sont pas encore ouvertes. Laisse ton email : tu es prévenu le jour de l’ouverture.</p>
+<form class="kw-f" novalidate><p>Les portes ne sont pas encore ouvertes. Laisse ton email&nbsp;: tu es prévenu le jour de l’ouverture, avec le prix de lancement.</p>
 <div class="kw-row"><input type="email" name="email" placeholder="Ton email" autocomplete="email" required aria-label="Ton email"><button class="pill-btn lime" type="submit">Préviens-moi</button></div>
 <label class="kw-c"><input type="checkbox" name="ok" required><span>J’accepte de recevoir les emails de Mel. Désinscription en un clic à tout moment. <a href="/confidentialite">Confidentialité</a></span></label>
 <div class="kw-msg" role="status"></div></form>`;

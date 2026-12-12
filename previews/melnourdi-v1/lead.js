@@ -1,7 +1,9 @@
 // Guide gratuit : inscription par email (consentement obligatoire), puis accès au guide.
 (() => {
-  const GUIDE = '/guide-gratuit';
-  const KEY = 'melnourdi-guide';
+  // Chaque page de cadeau peut avoir sa propre adresse et sa propre mémoire (data-lead-page, data-lead-key).
+  const gateEl = document.querySelector('[data-guide-gate]');
+  const GUIDE = (gateEl && gateEl.dataset.leadPage) || '/guide-gratuit';
+  const KEY = (gateEl && gateEl.dataset.leadKey) || 'melnourdi-guide';
   const remember = () => { try { localStorage.setItem(KEY, '1'); } catch (e) {} };
   document.addEventListener('submit', async (event) => {
     const form = event.target.closest('[data-lead-form]');
@@ -25,8 +27,8 @@
       if (!response.ok || !data.ok) throw new Error(data.message || '');
       if (form.dataset.leadKind === 'newsletter') { say('C’est fait ! Bienvenue dans la communauté. Tu recevras la prochaine lettre par email.'); form.reset(); button.disabled = false; return; }
       remember();
-      if (window.mnStat) window.mnStat('guide_inscrit');
-      say('C’est fait ! Ton guide s’ouvre…');
+      if (window.mnStat) window.mnStat(form.dataset.leadStat || 'guide_inscrit');
+      say(form.dataset.leadDone || 'C’est fait ! Ton guide s’ouvre…');
       window.location.href = GUIDE;
     } catch (error) {
       say((error && error.message) || 'L’inscription n’a pas pu aboutir. Réessaie dans un instant.');

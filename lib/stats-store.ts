@@ -7,7 +7,7 @@ import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-export const EVENEMENTS = ["vue", "guide_inscrit", "clic_place", "paiement_lance", "paiement_ok"] as const;
+export const EVENEMENTS = ["vue", "guide_inscrit", "kit_express_inscrit", "clic_place", "paiement_lance", "paiement_ok"] as const;
 export type Evenement = (typeof EVENEMENTS)[number];
 
 type Jour = {

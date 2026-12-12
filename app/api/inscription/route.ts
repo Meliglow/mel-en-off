@@ -88,7 +88,62 @@ export async function POST(requete: Request) {
     return echec("L'inscription n'a pas pu aboutir. Réessaie dans un instant.", 502);
   }
 
+  // Kit Express (11/12/2026) : livraison immédiate par email, avec la question sondage.
+  // Si l'email ne part pas, l'inscription reste valide : le kit s'ouvre aussi sur la page.
+  if (source === "kit-express") await envoyerKitExpress(cle, email);
+
   return NextResponse.json({ ok: true });
+}
+
+const LIEN_KIT_EXPRESS = "https://melnourdi.fr/kit-express?acces=email";
+
+async function envoyerKitExpress(cle: string, email: string) {
+  const texte = [
+    "Salut,",
+    "",
+    "C'est Mel. Comme promis, voici ton Kit Express :",
+    LIEN_KIT_EXPRESS,
+    "",
+    "Dedans, 3 blocs à copier-coller dans l'IA gratuite. Tu remplaces ce qui est entre crochets, tu envoies, c'est réglé.",
+    "",
+    "Mon conseil : commence par le bloc 2, avec le message que tu repousses depuis des jours. En 5 minutes, il est parti.",
+    "",
+    "Et une question pour toi : quelle est la corvée admin ou client que tu rêverais de supprimer cette semaine ?",
+    "Réponds à cet email en une phrase. Je lis tout, et c'est comme ça que je choisis mes prochains kits.",
+    "",
+    "Mel",
+    "",
+    "Tu reçois cet email parce que tu as demandé le Kit Express sur melnourdi.fr. Pour ne plus recevoir mes emails, réponds « stop ».",
+  ].join("\n");
+  const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#161616;max-width:560px">
+<p>Salut,</p>
+<p>C’est Mel. Comme promis, voici ton Kit Express&nbsp;:</p>
+<p><a href="${LIEN_KIT_EXPRESS}" style="display:inline-block;background:#E8F06E;color:#161616;font-weight:bold;text-decoration:none;padding:14px 22px;border-radius:999px">Ouvrir mon Kit Express</a></p>
+<p>Dedans, 3 blocs à copier-coller dans l’IA gratuite. Tu remplaces ce qui est entre crochets, tu envoies, c’est réglé.</p>
+<p>Mon conseil&nbsp;: commence par le bloc 2, avec le message que tu repousses depuis des jours. En 5 minutes, il est parti.</p>
+<p><b>Et une question pour toi&nbsp;:</b> quelle est la corvée admin ou client que tu rêverais de supprimer cette semaine&nbsp;? Réponds à cet email en une phrase. Je lis tout, et c’est comme ça que je choisis mes prochains kits.</p>
+<p>Mel</p>
+<p style="font-size:12px;color:#6B665C">Tu reçois cet email parce que tu as demandé le Kit Express sur melnourdi.fr. Pour ne plus recevoir mes emails, réponds «&nbsp;stop&nbsp;».</p>
+</div>`;
+  try {
+    const r = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: { accept: "application/json", "content-type": "application/json", "api-key": cle },
+      body: JSON.stringify({
+        sender: { name: "Mel Nourdi", email: "contact@melnourdi.fr" },
+        replyTo: { name: "Mel Nourdi", email: "contact@melnourdi.fr" },
+        to: [{ email }],
+        subject: "Ton Kit Express est là",
+        htmlContent: html,
+        textContent: texte,
+        tags: ["kit-express"],
+      }),
+      cache: "no-store",
+    });
+    if (!r.ok) console.error(`Email du Kit Express refusé par Brevo : ${r.status}`);
+  } catch (e) {
+    console.error("Email du Kit Express impossible", e);
+  }
 }
 
 function echec(message: string, statut: number) {

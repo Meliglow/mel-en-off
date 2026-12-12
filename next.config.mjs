@@ -35,8 +35,10 @@ const nextConfig = {
         { source: "/guide-gratuit", destination: "/melnourdi/guide.html" },
         { source: "/logiciel-reservation", destination: "/melnourdi/logiciel.html" },
         { source: "/kit-avis-google", destination: "/melnourdi/kit-avis-google.html" },
-        { source: "/demo-reservation", destination: "/melnourdi/lodyva.html" },
-        { source: "/configurer-reservation", destination: "/melnourdi/configurer.html" },
+        { source: "/kit-express", destination: "/melnourdi/kit-express.html" },
+        { source: "/mentions-legales", destination: "/melnourdi/mentions-legales.html" },
+        { source: "/confidentialite", destination: "/melnourdi/confidentialite.html" },
+        { source: "/cgv", destination: "/melnourdi/cgv.html" },
         { source: "/administration-reservations", destination: "/melnourdi/administration.html" },
         { source: "/demos/specialiste", destination: "/melnourdi/demo-specialiste.html" },
         { source: "/demos/institut", destination: "/melnourdi/demo-institut.html" },
@@ -49,12 +51,23 @@ const nextConfig = {
   // l'hebergeur, sans middleware ni fonction edge.
   async redirects() {
     return [
-      { source: "/demo-lodyva", destination: "/demo-reservation", permanent: true },
+      // Ancienne démo et ancien configurateur du logiciel (offre périmée) : vers la page de vente actuelle.
+      { source: "/demo-lodyva", destination: "/logiciel-reservation", permanent: true },
+      { source: "/demo-reservation", destination: "/logiciel-reservation", permanent: true },
+      { source: "/configurer-reservation", destination: "/logiciel-reservation", permanent: true },
+      // Ancien univers « Mel en off » (lettre de voyage) : retiré le 11/12/2026.
+      { source: "/collaborations", destination: "/", permanent: true },
+      { source: "/a-propos", destination: "/", permanent: true },
+      { source: "/merci", destination: "/", permanent: true },
+      { source: "/en-off", destination: "/", permanent: true },
+      { source: "/villes/:path*", destination: "/", permanent: true },
+      { source: "/spas/:path*", destination: "/", permanent: true },
+      { source: "/kit-gratuit", destination: "/kit-express", permanent: false },
       { source: "/guide-offert", destination: "/guide-gratuit", permanent: true },
       { source: "/liens.html", destination: "/", permanent: true },
       // La page d’accueil fait maintenant office de page de liens.
       { source: "/liens", destination: "/", permanent: false },
-      { source: "/collab", destination: "/collaborations", permanent: true },
+      { source: "/collab", destination: "/", permanent: true },
       { source: "/resultats", destination: "/", permanent: true },
       { source: "/lieux/:id", destination: "/", permanent: true },
     ];

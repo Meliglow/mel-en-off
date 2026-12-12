@@ -56,6 +56,7 @@ function page(r: Resume, nbJours: number) {
   const etapes: [string, number, string?][] = [
     ["Visites sur le site", r.totaux.entrees],
     ["Vues de l’accueil", vuesPage("/")],
+    ["Inscriptions au Kit Express gratuit", ev("kit_express_inscrit")],
     ["Inscriptions au guide gratuit", ev("guide_inscrit")],
     ["Vues de la page du logiciel", vuesPage("/logiciel-reservation"), `dont ${nb(r.totaux.logicielDepuisGuide)} juste après le guide`],
     ["Clics « Je prends ma place »", ev("clic_place")],
@@ -101,7 +102,7 @@ ${r.durable ? "" : `<p class="alerte">Pour l’instant, les chiffres repartent �
 <div class="cartes">
 <div class="carte noire"><b>${nb(r.totaux.entrees)}</b><span>visites</span></div>
 <div class="carte"><b>${nb(r.totaux.vues)}</b><span>pages vues</span></div>
-<div class="carte"><b>${nb(ev("guide_inscrit"))}</b><span>inscriptions au guide</span></div>
+<div class="carte"><b>${nb(ev("kit_express_inscrit"))}</b><span>inscriptions au Kit Express</span></div>
 <div class="carte"><b>${nb(ev("paiement_ok"))}</b><span>retours après paiement</span></div>
 </div>
 <h2>D’où viennent tes visiteurs</h2>
