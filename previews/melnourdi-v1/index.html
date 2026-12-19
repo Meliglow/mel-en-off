@@ -44,15 +44,23 @@ h1{font-size:clamp(34px,9.4vw,64px);line-height:1.12;letter-spacing:-.025em;font
 .counter{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 16px 14px;box-shadow:0 1px 0 var(--line),0 18px 40px -28px rgba(20,20,20,.35)}
 .c-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .c-day{font-weight:800;font-size:14px;border:1px solid var(--fg);border-radius:999px;padding:5px 12px}
-.c-live{font-size:13px;color:var(--mute);font-weight:600}
+.c-live{font-size:13px;color:var(--mute);font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.c-live::before{content:'';width:8px;height:8px;border-radius:50%;background:#e5484d;animation:pulse 1.4s ease-in-out infinite}
 .c-num{display:flex;align-items:baseline;gap:8px;margin:8px 0 2px}
-.c-num strong{font-size:clamp(64px,19vw,120px);line-height:.9;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.c-num span{font-size:clamp(20px,5.6vw,28px);font-weight:800;color:var(--mute)}
+.c-num strong{font-size:clamp(76px,23vw,128px);line-height:1;display:inline-flex;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.c-num>span{font-size:clamp(20px,5.6vw,28px);font-weight:800;color:var(--mute)}
 .c-sub{margin:0 0 10px;font-weight:600;font-size:15px}
-.dots{display:grid;grid-template-columns:repeat(25,1fr);gap:3px}
-.dots i{aspect-ratio:1;border-radius:50%;background:transparent;border:1.5px solid var(--line);transition:background .25s ease,border-color .25s ease,transform .25s ease}
-.dots i.on{background:var(--acc);border-color:#b9cf2c}
-.dots i.next{border-color:var(--fg);border-style:dashed}
+.odo{display:inline-flex;height:1em;overflow:hidden;line-height:1}
+.odo .d{display:inline-block;height:1em;overflow:hidden;position:relative;width:.62em}
+.odo .d span{font-size:1em;font-style:normal;display:flex;flex-direction:column;transform:translateY(0);transition:transform 1.4s cubic-bezier(.2,.9,.25,1)}
+.odo .d span b{font-size:1em;height:1em;display:block;text-align:center;font-weight:800}
+.c-num{position:relative}
+.plus{position:absolute;right:0;top:6px;background:var(--acc);color:#141414;font-weight:800;font-size:18px;padding:4px 12px;border-radius:999px;opacity:0;pointer-events:none}
+.plus.go{animation:plus 1.8s ease-out}
+@keyframes plus{0%{opacity:0;transform:translateY(10px) scale(.8)}15%{opacity:1;transform:translateY(0) scale(1.08)}30%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
+.track{height:12px;border-radius:999px;background:#efe9da;overflow:hidden;border:1px solid var(--line)}
+.track i{display:block;height:100%;width:0;background:var(--acc);border-radius:999px;transition:width 1.6s cubic-bezier(.2,.9,.25,1)}
+.c-pct{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--mute);margin-top:6px}
 .c-foot{display:flex;justify-content:space-between;gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 .c-foot b{color:var(--fg);font-weight:800}
 
@@ -131,9 +139,9 @@ footer a:hover{text-decoration:underline}
     <section class="counter" aria-labelledby="c-titre" data-compteur>
       <h2 id="c-titre" class="skip">Où en est le défi</h2>
       <div class="c-top"><span class="c-day" data-jour>Jour 1 sur 30</span><span class="c-live" data-live>Compteur en direct</span></div>
-      <p class="c-num" aria-live="polite"><strong data-nombre>0</strong><span>/ 200</span></p>
+      <p class="c-num"><strong class="odo" data-odo aria-hidden="true"></strong><span class="skip" data-nombre aria-live="polite">0</span><span>/ 200</span><em class="plus" data-plus aria-hidden="true">+1</em></p>
       <p class="c-sub" data-phrase>inscrits depuis le début du défi</p>
-      <div class="dots" data-dots aria-hidden="true"></div>
+      <div class="track" aria-hidden="true"><i data-barre></i></div><div class="c-pct" aria-hidden="true"><span data-pct>0 %</span><span>objectif 200</span></div>
       <div class="c-foot"><span>Départ&nbsp;: <b>20 déc.</b></span><span data-reste>Fin&nbsp;: <b>18 janv.</b></span></div>
     </section>
 
@@ -201,61 +209,78 @@ footer a:hover{text-decoration:underline}
   const box = document.querySelector('[data-compteur]');
   if (!box) return;
   const $ = (s) => box.querySelector(s);
-  const dots = $('[data-dots]');
-  const OBJ = 200;
-  for (let i = 0; i < OBJ; i++) dots.appendChild(document.createElement('i'));
-  const points = dots.children;
+  const OBJ = 200, JOUR = 864e5;
+  const odo = $('[data-odo]');
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const JOUR = 864e5;
-  let affiche = 0;
+  let actuel = null;
 
-  function dessiner(n) {
-    $('[data-nombre]').textContent = n;
-    for (let i = 0; i < OBJ; i++) {
-      points[i].className = i < n ? 'on' : (i === n ? 'next' : '');
-    }
+  // Compteur à rouleaux, façon compteur d'abonnés : chaque chiffre défile jusqu'à sa valeur.
+  function rouleau() {
+    const d = document.createElement('span'); d.className = 'd';
+    const bande = document.createElement('span');
+    for (let tour = 0; tour < 3; tour++) for (let k = 0; k < 10; k++) { const b = document.createElement('b'); b.textContent = k; bande.appendChild(b); }
+    d.appendChild(bande); return d;
   }
-  function animer(cible) {
-    if (calme || cible <= affiche) { affiche = cible; dessiner(cible); return; }
-    const depart = affiche, t0 = performance.now(), duree = Math.min(1600, 300 + (cible - depart) * 25);
-    const pas = (t) => {
-      const p = Math.min(1, (t - t0) / duree), e = 1 - Math.pow(1 - p, 3);
-      affiche = Math.round(depart + (cible - depart) * e);
-      dessiner(affiche);
-      if (p < 1) requestAnimationFrame(pas);
-    };
-    requestAnimationFrame(pas);
+  function chiffres(n) {
+    const txt = String(n);
+    while (odo.children.length < txt.length) odo.insertBefore(rouleau(), odo.firstChild);
+    while (odo.children.length > txt.length) odo.removeChild(odo.firstChild);
+    $('[data-nombre]').textContent = n + ' inscrits sur 200';
+    const pct = Math.min(100, n / OBJ * 100);
+    $('[data-barre]').style.width = (n > 0 ? Math.max(pct, 1.5) : 0) + '%';
+    $('[data-pct]').textContent = (Math.round(pct * 10) / 10).toString().replace('.', ',') + ' %';
+    return txt;
+  }
+  // Seuls les chiffres qui changent défilent, toujours vers le haut, comme un compteur d'abonnés.
+  function afficher(n) {
+    const avant = actuel;
+    const txt = chiffres(n);
+    const prec = avant === null ? null : String(avant).padStart(txt.length, '0').slice(-txt.length);
+    const rouleaux = [...odo.children];
+    const fins = rouleaux.map((d, i) => {
+      const c = +txt[i], bande = d.firstChild;
+      let de, a;
+      if (prec === null) { de = 0; a = 20 + c; }
+      else { const pc = +prec[i]; de = 10 + pc; a = pc === c ? 10 + c : (c > pc ? 10 + c : 20 + c); }
+      if (calme) de = a;
+      bande.style.transition = 'none';
+      bande.style.transform = 'translateY(' + (-de) + 'em)';
+      return a;
+    });
+    void odo.offsetHeight;
+    requestAnimationFrame(() => rouleaux.forEach((d, i) => {
+      const bande = d.firstChild;
+      bande.style.transition = calme ? 'none' : '';
+      bande.style.transitionDelay = (rouleaux.length - 1 - i) * 0.12 + 's';
+      bande.style.transform = 'translateY(' + (-fins[i]) + 'em)';
+    }));
+    if (avant !== null && n > avant && !calme) { const p = $('[data-plus]'); p.textContent = '+' + (n - avant); p.classList.remove('go'); void p.offsetWidth; p.classList.add('go'); }
+    actuel = n;
   }
   function dates(d) {
     const debut = Date.parse(d.debut), fin = Date.parse(d.fin), now = Date.now();
     if (now < debut) { $('[data-jour]').textContent = 'Départ le 20 décembre'; return; }
     if (now >= fin) { $('[data-jour]').textContent = 'Défi terminé'; $('[data-reste]').innerHTML = 'Fin&nbsp;: <b>18 janv.</b>'; return; }
-    const jour = Math.min(30, Math.floor((now - debut) / JOUR) + 1);
-    const reste = 30 - jour;
+    const jour = Math.min(30, Math.floor((now - debut) / JOUR) + 1), reste = 30 - jour;
     $('[data-jour]').textContent = 'Jour ' + jour + ' sur 30';
     $('[data-reste]').innerHTML = reste === 0 ? '<b>Dernier jour</b>' : 'Encore <b>' + reste + ' jour' + (reste > 1 ? 's' : '') + '</b>';
   }
+  function attente() { $('[data-live]').textContent = 'Mise à jour dans un instant'; if (actuel === null) odo.textContent = '…'; }
   async function charger() {
     try {
-      const r = await fetch('/api/compteur', { cache: 'no-store' });
-      const d = await r.json();
+      const d = await (await fetch('/api/compteur', { cache: 'no-store' })).json();
       dates(d);
-      if (typeof d.inscrits === 'number') {
-        $('[data-live]').textContent = 'Compteur en direct';
-        $('[data-phrase]').textContent = d.inscrits >= OBJ ? 'inscrits : objectif atteint !' : (d.inscrits === 1 ? 'inscrit depuis le début du défi' : 'inscrits depuis le début du défi');
-        animer(d.inscrits);
-      } else {
-        $('[data-nombre]').textContent = '…';
-        $('[data-live]').textContent = 'Mise à jour dans un instant';
-      }
-    } catch (e) {
-      $('[data-nombre]').textContent = '…';
-      $('[data-live]').textContent = 'Mise à jour dans un instant';
-    }
+      if (typeof d.inscrits !== 'number') return attente();
+      if (odo.textContent === '…') odo.textContent = '';
+      $('[data-live]').textContent = 'Compteur en direct';
+      $('[data-phrase]').textContent = d.inscrits >= OBJ ? 'inscrits : objectif atteint !' : (d.inscrits === 1 ? 'inscrit depuis le début du défi' : 'inscrits depuis le début du défi');
+      if (d.inscrits !== actuel) afficher(d.inscrits);
+    } catch (e) { attente(); }
   }
-  dessiner(0);
+  window.mnCompteur = charger;
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) charger(); });
   charger();
-  setInterval(() => { if (!document.hidden) charger(); }, 60000);
+  setInterval(() => { if (!document.hidden) charger(); }, 30000);
 })();
 </script>
 <script src="/melnourdi/mn-stats.js" defer></script>
