@@ -1,4 +1,4 @@
-// Compteur du défi « 200 inscrits en 30 jours » (20/12/2026 → 18/01/2027).
+// Compteur du défi « 200 inscrits en 30 jours » (22/12/2026 → 20/01/2027).
 // Le chiffre affiché est le VRAI nombre de contacts de la liste du site
 // créés depuis le début du défi. Jamais de chiffre inventé : si le compte
 // email ne répond pas, on renvoie null et la page n'affiche pas de nombre.
@@ -10,10 +10,10 @@ export const dynamic = "force-dynamic";
 
 const DEFI = {
   objectif: 200,
-  // Jour 1 = 20/12/2026, heure de Paris (UTC+1 en hiver).
-  debut: "2026-12-19T23:00:00.000Z",
-  // Fin du jour 30 = 18/01/2027 à minuit, heure de Paris.
-  fin: "2027-01-18T23:00:00.000Z",
+  // Jour 1 = 22/12/2026, heure de Paris (UTC+1 en hiver).
+  debut: "2026-12-21T23:00:00.000Z",
+  // Fin du jour 30 = 20/01/2027 à minuit, heure de Paris.
+  fin: "2027-01-20T23:00:00.000Z",
 };
 
 // Petit cache en mémoire : le compte email n'est pas interrogé à chaque visite.

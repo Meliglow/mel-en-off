@@ -185,7 +185,7 @@ footer a:hover{text-decoration:underline}
     <div class="hero-l">
       <span class="tag"><i></i>Défi en direct</span>
       <div class="h-row"><img class="avatar" src="/melnourdi/assets/mel-nourdi-portrait-v5.webp" alt="Mel Nourdi" width="56" height="56"><h1>Je pars de zéro.<br>Et je construis tout <mark>devant toi</mark>.</h1></div>
-      <p class="lead">Départ le 20 décembre à <b>0&nbsp;inscrit</b>. Objectif&nbsp;: <b>200&nbsp;personnes en 30&nbsp;jours</b>.</p>
+      <p class="lead">Départ le 22 décembre à <b>0&nbsp;inscrit</b>. Objectif&nbsp;: <b>200&nbsp;personnes en 30&nbsp;jours</b>.</p>
     </div>
 
     <section class="counter" aria-labelledby="c-titre" data-compteur>
@@ -194,13 +194,13 @@ footer a:hover{text-decoration:underline}
         <p class="c-num"><strong class="odo" data-odo aria-hidden="true"></strong><span class="skip" data-nombre aria-live="polite">0</span></p>
         <div class="c-side">
           <span class="c-day" data-jour>Jour 1 sur 30</span>
-          <span class="c-sub" data-phrase>inscrits</span>
+          <span class="c-sub" data-phrase>inscrit</span>
           <span class="c-live" data-live>en direct</span>
         </div>
         <em class="plus" data-plus aria-hidden="true">+1</em>
       </div>
       <div class="track" aria-hidden="true"><i data-barre></i></div>
-      <div class="c-pct"><span data-pct>0 % de l’objectif</span><span data-reste>Fin le <b>18 janv.</b></span></div>
+      <div class="c-pct"><span data-pct>0 % de l’objectif</span><span data-reste>Fin le <b>20 janv.</b></span></div>
     </section>
 
     <aside class="kit" id="kit" data-guide-gate data-lead-page="/kit-express" data-lead-key="melnourdi-kit-express">
@@ -318,8 +318,8 @@ footer a:hover{text-decoration:underline}
   }
   function dates(d) {
     const debut = Date.parse(d.debut), fin = Date.parse(d.fin), now = Date.now();
-    if (now < debut) { $('[data-jour]').textContent = 'Départ le 20 décembre'; return; }
-    if (now >= fin) { $('[data-jour]').textContent = 'Défi terminé'; $('[data-reste]').innerHTML = 'Fini le <b>18 janv.</b>'; return; }
+    if (now < debut) { const j = Math.ceil((debut - now) / JOUR); $('[data-jour]').textContent = j <= 1 ? 'Départ demain' : 'Départ dans ' + j + ' jours'; return; }
+    if (now >= fin) { $('[data-jour]').textContent = 'Défi terminé'; $('[data-reste]').innerHTML = 'Fini le <b>20 janv.</b>'; return; }
     const jour = Math.min(30, Math.floor((now - debut) / JOUR) + 1), reste = 30 - jour;
     $('[data-jour]').textContent = 'Jour ' + jour + ' sur 30';
     $('[data-reste]').innerHTML = reste === 0 ? '<b>Dernier jour</b>' : 'Encore <b>' + reste + ' jour' + (reste > 1 ? 's' : '') + '</b>';
@@ -332,7 +332,7 @@ footer a:hover{text-decoration:underline}
       if (typeof d.inscrits !== 'number') return attente();
       if (odo.textContent === '…') odo.textContent = '';
       $('[data-live]').textContent = 'en direct';
-      $('[data-phrase]').textContent = d.inscrits >= OBJ ? 'objectif atteint !' : (d.inscrits === 1 ? 'inscrit' : 'inscrits');
+      $('[data-phrase]').textContent = d.inscrits >= OBJ ? 'objectif atteint !' : (d.inscrits <= 1 ? 'inscrit' : 'inscrits');
       if (d.inscrits !== actuel) afficher(d.inscrits);
     } catch (e) { attente(); }
   }
