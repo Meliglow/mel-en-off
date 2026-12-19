@@ -42,27 +42,26 @@ h1{font-size:clamp(34px,9.4vw,64px);line-height:1.12;letter-spacing:-.025em;font
 
 /* Compteur */
 .counter{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 16px 14px;box-shadow:0 1px 0 var(--line),0 18px 40px -28px rgba(20,20,20,.35)}
-.c-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.c-day{font-weight:800;font-size:14px;border:1px solid var(--fg);border-radius:999px;padding:5px 12px}
+.c-main{display:flex;align-items:center;gap:16px;position:relative}
+.c-num{margin:0;line-height:1}
+.c-num strong{font-size:clamp(68px,20vw,128px);line-height:1;display:inline-flex;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.c-side{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.c-day{font-weight:800;font-size:14px;border:1px solid var(--fg);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.c-sub{font-weight:800;font-size:17px;line-height:1.2}
 .c-live{font-size:13px;color:var(--mute);font-weight:700;display:inline-flex;align-items:center;gap:6px}
 .c-live::before{content:'';width:8px;height:8px;border-radius:50%;background:#e5484d;animation:pulse 1.4s ease-in-out infinite}
-.c-num{display:flex;align-items:baseline;gap:8px;margin:8px 0 2px}
-.c-num strong{font-size:clamp(76px,23vw,128px);line-height:1;display:inline-flex;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.c-num>span{font-size:clamp(20px,5.6vw,28px);font-weight:800;color:var(--mute)}
-.c-sub{margin:0 0 10px;font-weight:600;font-size:15px}
 .odo{display:inline-flex;height:1em;overflow:hidden;line-height:1}
 .odo .d{display:inline-block;height:1em;overflow:hidden;position:relative;width:.62em}
 .odo .d span{font-size:1em;font-style:normal;display:flex;flex-direction:column;transform:translateY(0);transition:transform 1.4s cubic-bezier(.2,.9,.25,1)}
 .odo .d span b{font-size:1em;height:1em;display:block;text-align:center;font-weight:800}
-.c-num{position:relative}
-.plus{position:absolute;right:0;top:6px;background:var(--acc);color:#141414;font-weight:800;font-size:18px;padding:4px 12px;border-radius:999px;opacity:0;pointer-events:none}
+.plus{position:absolute;right:0;top:0;background:var(--acc);color:#141414;font-weight:800;font-size:18px;padding:4px 12px;border-radius:999px;opacity:0;pointer-events:none}
 .plus.go{animation:plus 1.8s ease-out}
 @keyframes plus{0%{opacity:0;transform:translateY(10px) scale(.8)}15%{opacity:1;transform:translateY(0) scale(1.08)}30%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
 .track{height:12px;border-radius:999px;background:#efe9da;overflow:hidden;border:1px solid var(--line)}
 .track i{display:block;height:100%;width:0;background:var(--acc);border-radius:999px;transition:width 1.6s cubic-bezier(.2,.9,.25,1)}
-.c-pct{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--mute);margin-top:6px}
-.c-foot{display:flex;justify-content:space-between;gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
-.c-foot b{color:var(--fg);font-weight:800}
+.c-pct{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:var(--mute);margin-top:7px}
+.c-pct b{color:var(--fg)}
+.track{margin-top:12px}
 
 /* Kit */
 .kit{background:var(--fg);color:var(--bg);border-radius:22px;padding:22px 18px 20px;position:relative;overflow:hidden}
@@ -70,6 +69,8 @@ h1{font-size:clamp(34px,9.4vw,64px);line-height:1.12;letter-spacing:-.025em;font
 .kit .tag i{background:#141414}
 .kit h2{font-size:clamp(26px,7vw,36px);line-height:1.1;letter-spacing:-.02em;margin:14px 0 10px;font-weight:800}
 .kit h2 mark{font-size:inherit}
+.kit h2 .kx{color:var(--acc)}
+@media (min-width:900px){.kit h2 .kx{display:none}}
 .kit p{margin:0 0 14px;color:#d8d3c7}
 .chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 16px}
 .chips li{border:1px solid #3a3a3a;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700;color:var(--bg)}
@@ -112,6 +113,26 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
 footer a{display:inline-flex;align-items:center;min-height:36px;text-decoration:none}
 footer a:hover{text-decoration:underline}
 
+@media (max-width:899px){
+  .bar{padding:6px 14px}
+  .hero{padding-top:14px;gap:12px}
+  h1{font-size:clamp(28px,8.2vw,44px);margin:10px 0 6px}
+  .lead{font-size:16px}
+  .lead,.hero-l>.tag{display:none}
+  h1{margin-top:0}
+  .counter{padding:14px 16px 12px;border-radius:18px}
+  .kit{padding:18px 16px 16px;border-radius:18px}
+  .kit h2{font-size:clamp(22px,6.2vw,30px);margin:0 0 6px}
+  .kit .tag,.kit .chips{display:none}
+  .kit p{font-size:15px;margin-bottom:12px}
+  .kit>p:not(.kit-note){display:none}
+  .kit h2{margin-bottom:12px}
+  .lead-form{gap:8px}
+  .lead-label{display:none}
+  .lead-form input[type=email]{min-height:50px}
+  .lead-form .pill{min-height:52px}
+  .kit-note{font-size:13px}
+}
 @media (min-width:900px){
   .hero{grid-template-columns:1.05fr .95fr;align-items:start;gap:34px;padding-top:48px}
   .hero-l{grid-column:1}
@@ -133,21 +154,27 @@ footer a:hover{text-decoration:underline}
     <div class="hero-l">
       <span class="tag"><i></i>Défi en direct</span>
       <h1>Zéro abonné.<br><mark>200 inscrits</mark> en 30&nbsp;jours.</h1>
-      <p class="lead">Je construis mon business <b>devant toi</b>, chiffres compris. Ce compteur bouge à chaque inscription.</p>
+      <p class="lead">Je construis mon business <b>devant toi</b>, chiffres compris.<span class="l2"> Ce compteur bouge à chaque inscription.</span></p>
     </div>
 
     <section class="counter" aria-labelledby="c-titre" data-compteur>
       <h2 id="c-titre" class="skip">Où en est le défi</h2>
-      <div class="c-top"><span class="c-day" data-jour>Jour 1 sur 30</span><span class="c-live" data-live>Compteur en direct</span></div>
-      <p class="c-num"><strong class="odo" data-odo aria-hidden="true"></strong><span class="skip" data-nombre aria-live="polite">0</span><span>/ 200</span><em class="plus" data-plus aria-hidden="true">+1</em></p>
-      <p class="c-sub" data-phrase>inscrits depuis le début du défi</p>
-      <div class="track" aria-hidden="true"><i data-barre></i></div><div class="c-pct" aria-hidden="true"><span data-pct>0 %</span><span>objectif 200</span></div>
-      <div class="c-foot"><span>Départ&nbsp;: <b>20 déc.</b></span><span data-reste>Fin&nbsp;: <b>18 janv.</b></span></div>
+      <div class="c-main">
+        <p class="c-num"><strong class="odo" data-odo aria-hidden="true"></strong><span class="skip" data-nombre aria-live="polite">0</span></p>
+        <div class="c-side">
+          <span class="c-day" data-jour>Jour 1 sur 30</span>
+          <span class="c-sub" data-phrase>inscrits sur 200</span>
+          <span class="c-live" data-live>en direct</span>
+        </div>
+        <em class="plus" data-plus aria-hidden="true">+1</em>
+      </div>
+      <div class="track" aria-hidden="true"><i data-barre></i></div>
+      <div class="c-pct"><span data-pct>0 %</span><span data-reste>Fin le <b>18 janv.</b></span></div>
     </section>
 
     <aside class="kit" id="kit" data-guide-gate data-lead-page="/kit-express" data-lead-key="melnourdi-kit-express">
       <span class="tag"><i></i>Kit gratuit</span>
-      <h2>3 tâches admin réglées en <mark>15&nbsp;minutes</mark> avec l’IA.</h2>
+      <h2><span class="kx">Kit gratuit&nbsp;: </span>3 tâches admin réglées en <mark>15&nbsp;minutes</mark> avec l’IA.</h2>
       <p>3 blocs prêts à copier-coller dans l’IA gratuite. Tu les testes aujourd’hui, sur tes vrais clients, même si t’es nul en tech.</p>
       <ul class="chips"><li>⏱ 15 minutes</li><li>0&nbsp;€</li><li>Zéro technique</li></ul>
       <form class="lead-form" data-lead-form data-lead-source="kit-express" data-lead-stat="kit_express_inscrit" data-lead-done="C’est fait ! Ton kit s’ouvre…" novalidate>
@@ -260,20 +287,20 @@ footer a:hover{text-decoration:underline}
   function dates(d) {
     const debut = Date.parse(d.debut), fin = Date.parse(d.fin), now = Date.now();
     if (now < debut) { $('[data-jour]').textContent = 'Départ le 20 décembre'; return; }
-    if (now >= fin) { $('[data-jour]').textContent = 'Défi terminé'; $('[data-reste]').innerHTML = 'Fin&nbsp;: <b>18 janv.</b>'; return; }
+    if (now >= fin) { $('[data-jour]').textContent = 'Défi terminé'; $('[data-reste]').innerHTML = 'Fini le <b>18 janv.</b>'; return; }
     const jour = Math.min(30, Math.floor((now - debut) / JOUR) + 1), reste = 30 - jour;
     $('[data-jour]').textContent = 'Jour ' + jour + ' sur 30';
     $('[data-reste]').innerHTML = reste === 0 ? '<b>Dernier jour</b>' : 'Encore <b>' + reste + ' jour' + (reste > 1 ? 's' : '') + '</b>';
   }
-  function attente() { $('[data-live]').textContent = 'Mise à jour dans un instant'; if (actuel === null) odo.textContent = '…'; }
+  function attente() { $('[data-live]').textContent = 'mise à jour…'; if (actuel === null) odo.textContent = '…'; }
   async function charger() {
     try {
       const d = await (await fetch('/api/compteur', { cache: 'no-store' })).json();
       dates(d);
       if (typeof d.inscrits !== 'number') return attente();
       if (odo.textContent === '…') odo.textContent = '';
-      $('[data-live]').textContent = 'Compteur en direct';
-      $('[data-phrase]').textContent = d.inscrits >= OBJ ? 'inscrits : objectif atteint !' : (d.inscrits === 1 ? 'inscrit depuis le début du défi' : 'inscrits depuis le début du défi');
+      $('[data-live]').textContent = 'en direct';
+      $('[data-phrase]').textContent = d.inscrits >= OBJ ? 'objectif atteint !' : (d.inscrits === 1 ? 'inscrit sur 200' : 'inscrits sur 200');
       if (d.inscrits !== actuel) afficher(d.inscrits);
     } catch (e) { attente(); }
   }
