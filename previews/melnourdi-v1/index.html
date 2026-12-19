@@ -74,8 +74,16 @@ h1{font-size:clamp(34px,9.4vw,64px);line-height:1.12;letter-spacing:-.025em;font
 .kit h2{font-size:clamp(26px,7vw,36px);line-height:1.1;letter-spacing:-.02em;margin:14px 0 10px;font-weight:800}
 .kit h2 mark{font-size:inherit}
 .kit h2 .kx{color:var(--acc)}
-@media (min-width:900px){.kit h2 .kx{display:none}}
+
 .kit p{margin:0 0 14px;color:#d8d3c7}
+.kx-what{font-weight:700;font-size:14px!important;color:var(--bg)!important;margin-bottom:8px!important}
+.kx-list{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.kx-list li{position:relative;padding-left:26px;font-size:15px;line-height:1.4;color:#d8d3c7}
+.kx-list li::before{content:"";position:absolute;left:0;top:3px;width:16px;height:16px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Cpath d=%27M4 8.5l2.5 2.5L12 5.5%27 fill=%27none%27 stroke=%27%23141414%27 stroke-width=%272%27/%3E%3C/svg%3E") center/12px no-repeat}
+.kx-list b{color:var(--bg);font-weight:700}
+.kx-ai{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px!important}
+.kx-ai span{border:1px solid #3a3a3a;border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700;color:var(--bg)}
+.kx-ai em{font-style:normal;font-size:13px;color:#bdb8ac}
 .chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 16px}
 .chips li{border:1px solid #3a3a3a;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700;color:var(--bg)}
 .lead-form{display:grid;gap:10px}
@@ -136,7 +144,9 @@ footer a:hover{text-decoration:underline}
   .c-num strong{font-size:clamp(44px,12.5vw,56px)}
   .c-main{gap:14px}
   .kit h2{font-size:clamp(19px,5.4vw,24px);line-height:1.2;margin:0 0 12px}
-  .kit .tag,.kit .chips,.kit>p:not(.kit-note){display:none}
+  .kit .tag{display:none}
+  .kx-list{margin-bottom:12px;gap:6px}
+  .kx-list li{font-size:14px}
   .lead-form{gap:8px}
   .lead-label{display:none}
   .lead-form input[type=email]{min-height:48px}
@@ -161,12 +171,14 @@ footer a:hover{text-decoration:underline}
   .counter{grid-column:1;padding:20px 22px 16px}
   .c-num strong{font-size:64px}
   .kit{grid-column:2;grid-row:1 / span 2;position:sticky;top:76px;padding:26px 26px 22px}
-  .kit h2{font-size:26px;margin:12px 0 8px}
+  .kit h2{font-size:24px;margin:0 0 10px}
+  .kit .tag,.lead-label{display:none}
+  .kit h2 .kx{display:inline}
   .kit p{font-size:16px}
   .chips{margin-bottom:14px}
   .lead-form input[type=email]{min-height:48px}
   .lead-form .pill{min-height:50px;font-size:16px}
-  .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .cols{display:block;max-width:680px}
   section.s{padding-top:56px}
   h2.t{font-size:30px}
   .facts b,.tasks b{font-size:17px}
@@ -206,8 +218,13 @@ footer a:hover{text-decoration:underline}
     <aside class="kit" id="kit" data-guide-gate data-lead-page="/kit-express" data-lead-key="melnourdi-kit-express">
       <span class="tag"><i></i>Kit gratuit</span>
       <h2><span class="kx">Kit gratuit&nbsp;: </span>3 tâches admin réglées en <mark>15&nbsp;minutes</mark> avec l’IA.</h2>
-      <p>3 blocs prêts à copier-coller dans l’IA gratuite. Tu les testes aujourd’hui, sur tes vrais clients, même si t’es nul en tech.</p>
-      <ul class="chips"><li>⏱ 15 minutes</li><li>0&nbsp;€</li><li>Zéro technique</li></ul>
+      <p class="kx-what">3 textes à copier-coller dans l’IA. Ce qu’ils règlent&nbsp;:</p>
+      <ul class="kx-list">
+        <li><b>Le client qui dit «&nbsp;je vais réfléchir&nbsp;»</b>&nbsp;: tu sais quoi répondre, sans baisser ton prix.</li>
+        <li><b>La relance qui traîne</b>&nbsp;: tu dictes en vrac, elle part en 5&nbsp;minutes.</li>
+        <li><b>Ta semaine en vrac</b>&nbsp;: tu gardes les 3 actions qui rapportent.</li>
+      </ul>
+      <p class="kx-ai"><span>Version ChatGPT</span><span>Version Claude</span></p>
       <form class="lead-form" data-lead-form data-lead-source="kit-express" data-lead-stat="kit_express_inscrit" data-lead-done="C’est fait ! Ton kit s’ouvre…" novalidate>
         <label class="lead-label" for="email">Où je t’envoie ton kit&nbsp;?</label>
         <input id="email" name="email" type="email" autocomplete="email" placeholder="ton@email.fr" required maxlength="254">
@@ -231,15 +248,6 @@ footer a:hover{text-decoration:underline}
       </div>
     </section>
 
-    <section class="s" aria-labelledby="kit-titre">
-      <p class="eyebrow">Dans le kit</p>
-      <h2 class="t" id="kit-titre">Les 3 corvées que tu repousses.</h2>
-      <ol class="tasks">
-        <li><b>Le client qui hésite</b><span>«&nbsp;Je vais réfléchir.&nbsp;» Tu sais enfin quoi répondre, sans baisser ton prix.</span></li>
-        <li><b>Le message qui traîne</b><span>Tu dictes en vrac, l’IA te rend une relance propre en 5 minutes.</span></li>
-        <li><b>Ta semaine en 5 minutes</b><span>Tu vides ta tête et tu gardes les 3 actions qui rapportent.</span></li>
-      </ol>
-    </section>
   </div>
 
   <section class="s" aria-labelledby="moi-titre">
