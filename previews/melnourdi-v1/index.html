@@ -105,6 +105,9 @@ h2.t{font-size:clamp(28px,7.4vw,42px);line-height:1.1;letter-spacing:-.02em;marg
 .tasks li::before{counter-increment:t;content:counter(t);grid-row:span 2;width:36px;height:36px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-weight:800}
 .tasks b{font-size:19px;font-weight:800}
 .tasks span{color:var(--mute)}
+.story{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.story p{margin:0 0 10px;font-size:17px}
+.story p:last-child{margin:0;padding-top:10px;border-top:1px solid var(--line)}
 .me{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
 .me img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:2px solid var(--acc)}
 .me p{margin:0}
@@ -142,7 +145,8 @@ footer a:hover{text-decoration:underline}
   section.s{padding-top:36px}
   h2.t{font-size:clamp(22px,6.4vw,28px);margin-bottom:14px}
   .last{padding-top:40px}
-  .facts li,.me{padding:var(--g)}
+  .story,.me{padding:var(--g)}
+  .story p{font-size:16px}
 }
 @media (min-width:900px){
   .bar{padding:10px max(18px,calc((100% - 1060px) / 2 + 18px))}
@@ -180,8 +184,8 @@ footer a:hover{text-decoration:underline}
   <div class="hero">
     <div class="hero-l">
       <span class="tag"><i></i>Défi en direct</span>
-      <div class="h-row"><img class="avatar" src="/melnourdi/assets/mel-nourdi-portrait-v5.webp" alt="Mel Nourdi" width="56" height="56"><h1>Zéro abonné.<br><mark>200 inscrits</mark><br class="m"> en 30&nbsp;jours.</h1></div>
-      <p class="lead">Je pars de <b>0&nbsp;inscrit</b>. Objectif&nbsp;: <b>200&nbsp;personnes en 30&nbsp;jours</b>.<span class="l2"> Ce compteur bouge à chaque inscription.</span></p>
+      <div class="h-row"><img class="avatar" src="/melnourdi/assets/mel-nourdi-portrait-v5.webp" alt="Mel Nourdi" width="56" height="56"><h1>Je pars de zéro.<br>Et je construis tout <mark>devant toi</mark>.</h1></div>
+      <p class="lead">Départ le 20 décembre à <b>0&nbsp;inscrit</b>. Objectif&nbsp;: <b>200&nbsp;personnes en 30&nbsp;jours</b>.</p>
     </div>
 
     <section class="counter" aria-labelledby="c-titre" data-compteur>
@@ -190,13 +194,13 @@ footer a:hover{text-decoration:underline}
         <p class="c-num"><strong class="odo" data-odo aria-hidden="true"></strong><span class="skip" data-nombre aria-live="polite">0</span></p>
         <div class="c-side">
           <span class="c-day" data-jour>Jour 1 sur 30</span>
-          <span class="c-sub" data-phrase>inscrits sur 200</span>
+          <span class="c-sub" data-phrase>inscrits</span>
           <span class="c-live" data-live>en direct</span>
         </div>
         <em class="plus" data-plus aria-hidden="true">+1</em>
       </div>
       <div class="track" aria-hidden="true"><i data-barre></i></div>
-      <div class="c-pct"><span data-pct>0 %</span><span data-reste>Fin le <b>18 janv.</b></span></div>
+      <div class="c-pct"><span data-pct>0 % de l’objectif</span><span data-reste>Fin le <b>18 janv.</b></span></div>
     </section>
 
     <aside class="kit" id="kit" data-guide-gate data-lead-page="/kit-express" data-lead-key="melnourdi-kit-express">
@@ -211,19 +215,20 @@ footer a:hover{text-decoration:underline}
         <button class="pill acc" type="submit">Je veux mon kit gratuit</button>
         <p class="lead-feedback" role="status" aria-live="polite" hidden></p>
       </form>
-      <p class="kit-note">Il s’ouvre tout de suite, et tu le reçois aussi par email. <b>Ton inscription fait avancer le compteur.</b></p>
+      <p class="kit-note">Il s’ouvre tout de suite, et tu le reçois aussi par email. <b>Et tu deviens l’un des 200.</b></p>
     </aside>
   </div>
 
   <div class="cols">
     <section class="s" aria-labelledby="defi-titre">
-      <p class="eyebrow">Le défi</p>
-      <h2 class="t" id="defi-titre">Pourquoi je fais ça <mark>en public</mark>.</h2>
-      <ul class="facts">
-        <li><span class="n">0</span><b>Mon point de départ</b><span>Zéro abonné sur TikTok, zéro sur Insta, zéro inscrit, zéro vente.</span></li>
-        <li><span class="n">200</span><b>Mon objectif</b><span>200 inscrits entre le 20 décembre et le 18 janvier.</span></li>
-        <li><span class="n">1</span><b>Ma règle</b><span>D’abord des gens qui me suivent. Ensuite la vente. Pas l’inverse.</span></li>
-      </ul>
+      <p class="eyebrow">Les coulisses</p>
+      <h2 class="t" id="defi-titre">Ce qui me fait <mark>peur</mark>.</h2>
+      <div class="story">
+        <p>J’ai un kit qui marche dans mon business. Mais je ne l’ai encore vendu à personne.</p>
+        <p>Donc avant de vendre, je veux des gens qui me suivent. Pas l’inverse.</p>
+        <p>Mais j’ai peur que mon idée ne parle qu’à moi.</p>
+        <p><b>Alors aide-moi&nbsp;:</b> quand tu reçois le kit, réponds au mail avec la corvée que tu détestes le plus. Je lis tout, et ça m’aide à choisir mon prochain kit.</p>
+      </div>
     </section>
 
     <section class="s" aria-labelledby="kit-titre">
@@ -247,8 +252,8 @@ footer a:hover{text-decoration:underline}
   </section>
 
   <section class="last" aria-labelledby="fin-titre">
-    <h2 class="t" id="fin-titre">Tu fais partie <mark>des 200</mark>&nbsp;?</h2>
-    <p>Récupère le kit, et regarde le compteur bouger.</p>
+    <h2 class="t" id="fin-titre">Ta corvée admin, tu la règles <mark>ce soir</mark>&nbsp;?</h2>
+    <p>3 blocs à copier-coller dans l’IA gratuite. 15 minutes, 0&nbsp;€.</p>
     <a class="pill ink" href="#kit">Je veux mon kit gratuit</a>
   </section>
 </main>
@@ -282,7 +287,7 @@ footer a:hover{text-decoration:underline}
     $('[data-nombre]').textContent = n + ' inscrits sur 200';
     const pct = Math.min(100, n / OBJ * 100);
     $('[data-barre]').style.width = (n > 0 ? Math.max(pct, 1.5) : 0) + '%';
-    $('[data-pct]').textContent = (Math.round(pct * 10) / 10).toString().replace('.', ',') + ' %';
+    $('[data-pct]').textContent = (Math.round(pct * 10) / 10).toString().replace('.', ',') + ' % de l’objectif';
     return txt;
   }
   // Seuls les chiffres qui changent défilent, toujours vers le haut, comme un compteur d'abonnés.
@@ -327,7 +332,7 @@ footer a:hover{text-decoration:underline}
       if (typeof d.inscrits !== 'number') return attente();
       if (odo.textContent === '…') odo.textContent = '';
       $('[data-live]').textContent = 'en direct';
-      $('[data-phrase]').textContent = d.inscrits >= OBJ ? 'objectif atteint !' : (d.inscrits === 1 ? 'inscrit sur 200' : 'inscrits sur 200');
+      $('[data-phrase]').textContent = d.inscrits >= OBJ ? 'objectif atteint !' : (d.inscrits === 1 ? 'inscrit' : 'inscrits');
       if (d.inscrits !== actuel) afficher(d.inscrits);
     } catch (e) { attente(); }
   }
